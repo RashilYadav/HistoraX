@@ -3,9 +3,13 @@
 This guide contains all the key commands you need to start, build, run, and stop your Spring Boot application across different operating systems.
 
 ## Prerequisites
-Since this project uses **MySQL** (indicated by `mysql-connector-j` in your `pom.xml`), make sure your local MySQL server (or XAMPP/WAMP/MAMP) is running before you start the Spring Boot server.
+This project uses **Neo4j Graph Database**. You must have your local Docker container running before you start the Spring Boot server.
 
----
+To start the database, open Docker Desktop, go to the "Containers" tab, and click the play button next to `museum-neo4j`.
+Alternatively, run this in your terminal:
+```powershell
+docker start museum-neo4j
+```
 
 ## 1. Windows Commands
 
@@ -67,6 +71,6 @@ java -jar target/museum-app-0.0.1-SNAPSHOT.jar
 *To stop this JAR server, use **Ctrl + C** just like before.*
 
 ## Closing the Project Completely
-1. **Stop the server:** Use `Ctrl + C` in the terminal.
-2. **Stop the database:** Stop your MySQL service or shut down XAMPP/WAMP if you are using them.
-3. **Close the IDE:** Safely exit IntelliJ IDEA, VS Code, or whichever editor you are using.
+1. **Stop the server:** Use `Ctrl + C` in the terminal where `spring-boot:run` is executing.
+2. **Stop the database:** Open Docker Desktop and click the stop icon next to `museum-neo4j`, or run `docker stop museum-neo4j` in a terminal.
+3. **Close the IDE:** Safely exit your code editor.

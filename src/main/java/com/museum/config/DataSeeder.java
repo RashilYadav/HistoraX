@@ -77,36 +77,37 @@ public class DataSeeder {
                                         "Van Gogh's masterpiece painted while at the Saint-Paul-de-Mausole asylum.",
                                         "Oil", "Painted in 1889.", "/images/starry_night.png", "Europe", 1889);
 
+                        // Seed Knowledge Triples for Mona Lisa
+                        monaLisa.getKnowledgeTriples().add(new KnowledgeTriple("Mona Lisa", "material", "Oil on Poplar Panel"));
+                        monaLisa.getKnowledgeTriples().add(
+                                        new KnowledgeTriple("Mona Lisa", "history",
+                                                        "Painted between 1503 and 1506 by Leonardo da Vinci."));
+                        monaLisa.getKnowledgeTriples().add(new KnowledgeTriple("Mona Lisa", "creator", "Leonardo da Vinci"));
+                        monaLisa.getKnowledgeTriples().add(new KnowledgeTriple("Mona Lisa", "description",
+                                        "A renowned half-length portrait."));
+
+                        // Seed Knowledge Triples for Rosetta Stone
+                        rosettaStone.getKnowledgeTriples().add(new KnowledgeTriple("Rosetta Stone", "material", "Granodiorite"));
+                        rosettaStone.getKnowledgeTriples().add(new KnowledgeTriple("Rosetta Stone", "history",
+                                        "Created in 196 BC, discovered in 1799."));
+                        rosettaStone.getKnowledgeTriples().add(new KnowledgeTriple("Rosetta Stone", "creator", "Ptolemaic Kingdom"));
+                        rosettaStone.getKnowledgeTriples().add(new KnowledgeTriple("Rosetta Stone", "description",
+                                        "A stele with texts in Ancient Egyptian hieroglyphs, Demotic script, and Ancient Greek."));
+
+                        // Seed Knowledge Triples for The Thinker
+                        theThinker.getKnowledgeTriples().add(new KnowledgeTriple("The Thinker", "material", "Bronze"));
+                        theThinker.getKnowledgeTriples().add(new KnowledgeTriple("The Thinker", "history",
+                                        "Conceived in 1880 as part of The Gates of Hell, first large bronze cast in 1904."));
+                        theThinker.getKnowledgeTriples().add(new KnowledgeTriple("The Thinker", "creator", "Auguste Rodin"));
+                        theThinker.getKnowledgeTriples().add(new KnowledgeTriple("The Thinker", "description",
+                                        "A naked male figure sitting on a rock with his chin resting on one hand."));
+
                         artifactRepo.saveAll(Arrays.asList(
                                         monaLisa, rosettaStone, theThinker,
                                         tutankhamun, greatWave, venus, warrior,
                                         libertyBell, pearlEarring, sunStone,
                                         vikingSword, nefertiti, starryNight));
 
-                        // Seed Knowledge Triples for Mona Lisa
-                        tripleRepo.save(new KnowledgeTriple("Mona Lisa", "material", "Oil on Poplar Panel"));
-                        tripleRepo.save(
-                                        new KnowledgeTriple("Mona Lisa", "history",
-                                                        "Painted between 1503 and 1506 by Leonardo da Vinci."));
-                        tripleRepo.save(new KnowledgeTriple("Mona Lisa", "creator", "Leonardo da Vinci"));
-                        tripleRepo.save(new KnowledgeTriple("Mona Lisa", "description",
-                                        "A renowned half-length portrait."));
-
-                        // Seed Knowledge Triples for Rosetta Stone
-                        tripleRepo.save(new KnowledgeTriple("Rosetta Stone", "material", "Granodiorite"));
-                        tripleRepo.save(new KnowledgeTriple("Rosetta Stone", "history",
-                                        "Created in 196 BC, discovered in 1799."));
-                        tripleRepo.save(new KnowledgeTriple("Rosetta Stone", "creator", "Ptolemaic Kingdom"));
-                        tripleRepo.save(new KnowledgeTriple("Rosetta Stone", "description",
-                                        "A stele with texts in Ancient Egyptian hieroglyphs, Demotic script, and Ancient Greek."));
-
-                        // Seed Knowledge Triples for The Thinker
-                        tripleRepo.save(new KnowledgeTriple("The Thinker", "material", "Bronze"));
-                        tripleRepo.save(new KnowledgeTriple("The Thinker", "history",
-                                        "Conceived in 1880 as part of The Gates of Hell, first large bronze cast in 1904."));
-                        tripleRepo.save(new KnowledgeTriple("The Thinker", "creator", "Auguste Rodin"));
-                        tripleRepo.save(new KnowledgeTriple("The Thinker", "description",
-                                        "A naked male figure sitting on a rock with his chin resting on one hand."));
                         System.out.println("DATA SEEDER COMPLETE. ARTIFACTS IN DB: " + artifactRepo.count());
                 };
         }

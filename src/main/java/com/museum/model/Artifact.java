@@ -1,31 +1,33 @@
 package com.museum.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Column;
+import org.springframework.data.neo4j.core.schema.GeneratedValue;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Node;
+import org.springframework.data.neo4j.core.schema.Relationship;
+import java.util.ArrayList;
+import java.util.List;
 
-@Entity
+@Node
 public class Artifact {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Long id;
 
     private String name;
 
-    @Column(length = 1000)
     private String description;
 
     private String material;
 
-    @Column(length = 2000)
     private String history;
 
     private String imageUrl;
     private String region;
     private Integer year;
+
+    @Relationship(type = "HAS_KNOWLEDGE", direction = Relationship.Direction.OUTGOING)
+    private List<KnowledgeTriple> knowledgeTriples = new ArrayList<>();
 
     // Constructors
     public Artifact() {}
@@ -57,6 +59,9 @@ public class Artifact {
     public void setRegion(String region) { this.region = region; }
     public Integer getYear() { return year; }
     public void setYear(Integer year) { this.year = year; }
+
+    public List<KnowledgeTriple> getKnowledgeTriples() { return knowledgeTriples; }
+    public void setKnowledgeTriples(List<KnowledgeTriple> knowledgeTriples) { this.knowledgeTriples = knowledgeTriples; }
 
     public String getCategoryCode() {
         String prefix = "A";

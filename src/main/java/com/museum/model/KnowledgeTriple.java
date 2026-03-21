@@ -1,23 +1,20 @@
 package com.museum.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Column;
+import org.springframework.data.neo4j.core.schema.GeneratedValue;
+import org.springframework.data.neo4j.core.schema.Id;
+import org.springframework.data.neo4j.core.schema.Node;
 
-@Entity
+@Node
 public class KnowledgeTriple {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue
     private Long id;
 
     private String subject; // e.g., The artifact name
 
     private String predicate; // e.g., "material", "history", "creator"
 
-    @Column(length = 2000, name = "object_value")
     private String object; // The answer
 
     public KnowledgeTriple() {}
