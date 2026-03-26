@@ -1,6 +1,7 @@
 package com.museum.service;
 
 import com.museum.model.KnowledgeTriple;
+import com.museum.repository.ArtifactRepository;
 import com.museum.repository.KnowledgeTripleRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,45 +14,37 @@ public class QAService {
     @Autowired
     private KnowledgeTripleRepository repository;
 
-    // Simple graph logic: Extract subject and predicate to find the object
+    @Autowired
+    private ArtifactRepository artifactRepository;
+
+    @Autowired
+    private GeminiService geminiService;
+
+    // GraphRAG: Extract rich context from Neo4j and use Gemini AI for conversational answers
     public String answerQuestion(String subject, String question) {
-        // String l = KnowledgeTriple.getSubject();
-        String lowerQ = question.toLowerCase();
+        StringBuilder contextBuilder = new StringBuilder();
 
-        // Determine the predicate based on the question
-        String predicateMatch = "";
-        if (lowerQ.contains("material") || lowerQ.contains("made of")) {
-            predicateMatch = "material";
-        } else if (lowerQ.contains("condition") || lowerQ.contains("how is it now") || lowerQ.contains("how was it")) {
-            predicateMatch = "condition";
-        } else if (lowerQ.contains("actor") || lowerQ.contains("who made") || lowerQ.contains("maker")
-                || lowerQ.contains("creator")) {
-            predicateMatch = "actor";
-        } else if (lowerQ.contains("description") || lowerQ.contains("what is")) {
-            predicateMatch = "description";
-        } else if (lowerQ.contains("place") || lowerQ.contains("where is")) {
-            predicateMatch = "place";
-        } else if (lowerQ.contains("event") || lowerQ.contains("when")) {
-            predicateMatch = "event";
-        } else if (lowerQ.contains("city") || lowerQ.contains("where")) {
-            predicateMatch = "city";
-        } else if (lowerQ.contains("rights") || lowerQ.contains("ownership")) {
-            predicateMatch = "rights";
-        } else if (lowerQ.contains("legality") || lowerQ.contains("legalbody")) {
-            predicateMatch = "legal_body";
+        // 1. Base Node Data
+        java.util.Optional<com.museum.model.Artifact> artifactOpt = artifactRepository.findByNameIgnoreCase(subject);
+        if (artifactOpt.isPresent()) {
+            com.museum.model.Artifact a = artifactOpt.get();
+            contextBuilder.append("Artifact Name: ").append(a.getName()).append("\n");
+            if (a.getDescription() != null) contextBuilder.append("Description: ").append(a.getDescription()).append("\n");
+            if (a.getMaterial() != null) contextBuilder.append("Material: ").append(a.getMaterial()).append("\n");
+            if (a.getHistory() != null) contextBuilder.append("History: ").append(a.getHistory()).append("\n");
         } else {
-            return "I'm sorry, I don't know the answer to that question about " + subject
-                    + ". Try asking about its material, condition, actor, description, or place.";
+            return "I could not find the artifact '" + subject + "' in my Knowledge Graph.";
         }
 
-        List<KnowledgeTriple> triples = repository.findBySubjectIgnoreCaseAndPredicateIgnoreCase(subject,
-                predicateMatch);
-
-        if (!triples.isEmpty()) {
-            return triples.get(0).getObject();
+        // 2. Fetch all KnowledgeTriples connected to this Artifact from Graph Database
+        List<KnowledgeTriple> triples = repository.findBySubjectIgnoreCase(subject);
+        for (KnowledgeTriple t : triples) {
+            contextBuilder.append(t.getPredicate()).append(": ").append(t.getObject()).append("\n");
         }
 
-        return "I could not find information about the " + predicateMatch + " of " + subject
-                + " in my knowledge graph.";
+        String graphContext = contextBuilder.toString();
+
+        // 3. Generate Natural Answer using Gemini API
+        return geminiService.getAnswer(graphContext, question);
     }
 }
