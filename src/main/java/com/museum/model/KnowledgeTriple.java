@@ -3,7 +3,7 @@ package com.museum.model;
 import org.springframework.data.neo4j.core.schema.GeneratedValue;
 import org.springframework.data.neo4j.core.schema.Id;
 import org.springframework.data.neo4j.core.schema.Node;
-// import com.museum.service.*;;
+// import com.museum.service.*;
 
 @Node
 public class KnowledgeTriple {

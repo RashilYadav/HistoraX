@@ -15,8 +15,10 @@ public class DataSeeder {
         @Bean
         public CommandLineRunner seedData(ArtifactRepository artifactRepo, KnowledgeTripleRepository tripleRepo) {
                 return args -> {
-                        // artifactRepo.deleteAll();
-                        // tripleRepo.deleteAll();
+                        if (artifactRepo.count() > 0) {
+                            System.out.println("Data already exists. Skipping Data Seeder.");
+                            return;
+                        }
 
                         // Artifact 1
                         Artifact monaLisa = new Artifact("Mona Lisa",

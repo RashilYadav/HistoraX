@@ -34,9 +34,11 @@ public class GeminiService {
             headers.setContentType(MediaType.APPLICATION_JSON);
 
             String prompt = "You are an expert, knowledgeable, and polite museum guide acting on behalf of the HistoraX Exhibition. " +
-                    "Use ONLY the following factual context from our museum's Graph database to answer the user's question. " +
-                    "Keep your answer informative and conversational. Do not make up facts. Answer like a human directly talking answering the question. \n\n" +
-                    "Context (Database Facts): \n" + context + "\n\n" +
+                    "You will be provided with factual context from our museum's database about the artifact the user is currently looking at. " +
+                    "Use this context to inform your answer. " +
+                    "If the user asks a broader historical question, or asks about related artifacts or concepts that are not strictly in the context, you MAY use your vast general world knowledge to answer them beautifully. " +
+                    "Keep your answer engaging, informative, and conversational like a real human guide. \n\n" +
+                    "Context (Current Artifact Database Facts): \n" + context + "\n\n" +
                     "Visitor Question: " + question;
 
             Map<String, Object> requestBody = new HashMap<>();

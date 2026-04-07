@@ -25,7 +25,7 @@ public class QAService {
         StringBuilder contextBuilder = new StringBuilder();
 
         // 1. Base Node Data
-        java.util.Optional<com.museum.model.Artifact> artifactOpt = artifactRepository.findByNameIgnoreCase(subject);
+        java.util.Optional<com.museum.model.Artifact> artifactOpt = artifactRepository.findFirstByNameIgnoreCase(subject);
         if (artifactOpt.isPresent()) {
             com.museum.model.Artifact a = artifactOpt.get();
             contextBuilder.append("Artifact Name: ").append(a.getName()).append("\n");
